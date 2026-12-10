@@ -275,16 +275,19 @@
         <div><span>On failure</span><b>reasons + email</b></div></div>
     </div>
     <div class="blk rev" data-t="2100" data-go="4" style="left:880px">
-      <div class="num">3</div><div class="bt">Promote to prod</div><div class="bd">Only when the staging gate passed</div>
-      <div class="icons"><svg viewBox="0 0 512 512" fill="none"><path d="M112 48H320L400 128V440C400 454 390 464 376 464H112C98 464 88 454 88 440V72C88 58 98 48 112 48Z" fill="#FABFBA"/><path d="M320 48V128H400Z" fill="#FF5F46"/><rect x="144" y="200" width="200" height="26" rx="13" fill="#FF5F46"/><rect x="144" y="262" width="160" height="26" rx="13" fill="#fff"/><rect x="144" y="324" width="200" height="26" rx="13" fill="#fff"/><rect x="144" y="386" width="120" height="26" rx="13" fill="#fff"/></svg><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="num">3</div><div class="bt">Promote to prod</div><div class="bd">Test a release candidate on prod data first</div>
+      <div class="icons"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z" fill="#FF5F46"/>
 <path d="M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z" fill="#FABFBA"/>
 <path d="M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z" fill="#FF5F46"/>
+</svg><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M220.408 401.342L362.785 257.242L220.408 113.143L220.408 56L299.582 56L299.582 136.544L314.387 142.792L370.291 85.8379L426.713 143.32L370.807 200.274L376.941 215.356H456.002V296.644H376.941L370.807 311.726L426.713 368.68L370.291 426.162L314.385 369.208L299.582 375.456L299.582 456H220.408L220.408 401.342Z" fill="#FABFBA"/>
+<path d="M156.584 100.984V100.722L308.78 256.001L156.584 411.281V411.004L141.711 426.159L85.2895 368.676L141.196 311.722L135.061 296.641H56V215.352H135.061L141.196 200.271L85.2895 143.317L141.711 85.8345L156.584 100.984Z" fill="#FF5F46"/>
 </svg><svg viewBox="0 0 512 512" fill="none"><rect x="96" y="56" width="320" height="400" rx="32" fill="#FABFBA"/><path d="M150 170L190 210L262 138" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><rect x="290" y="160" width="80" height="26" rx="13" fill="#fff"/><path d="M160 300L220 360M220 300L160 360" stroke="#FF5F46" stroke-width="30" stroke-linecap="round"/><rect x="290" y="318" width="80" height="26" rx="13" fill="#fff"/></svg></div>
       <div class="run"><div class="lbl">What runs</div>
-        <div><span>Plan, then deploy the plan</span><b>main branch only</b></div>
-        <div><span>Check on prod data</span><b>after deploy</b></div>
-        <div><span>Benchmarks</span><b>on demand</b></div></div>
+        <div><span>Release candidate</span><b>prod data, owners only</b></div>
+        <div><span>Benchmark gate</span><b class="always">above 80% or stop</b></div>
+        <div><span>Update the prod agent</span><b>in place</b></div></div>
     </div>
   </section>
 
@@ -424,43 +427,50 @@
   </section>
 
   <!-- ============ PART 3: PROMOTE TO PROD ============ -->
-  <section class="scene" data-scene="3" data-dur="11500">
-    <div class="stitle rev" data-t="0"><div class="k">Part 3</div><div class="h">Promote to prod, then check it on prod data</div></div>
+  <section class="scene" data-scene="3" data-dur="12500">
+    <div class="stitle rev" data-t="0"><div class="k">Part 3</div><div class="h">Promote to prod: test a candidate on prod data, then update</div></div>
     <svg class="wires" viewBox="0 0 1280 720">
-      <path id="c1" class="wire" pathLength="1" d="M 230 306 L 262 306" data-t="900"/>
-      <path id="c2" class="wire hot" pathLength="1" d="M 452 306 L 484 306" data-t="2400"/>
-      <path id="c3" class="wire" pathLength="1" d="M 674 306 L 706 306" data-t="4000"/>
-      <path id="c4" class="wire" pathLength="1" d="M 896 306 L 928 306" data-t="5400"/>
-      <path id="c5" class="wire" pathLength="1" d="M 1084 476 L 1084 364" data-t="7200"/>
-      <text class="wlabel" x="1096" y="430" data-t="7300">any time</text>
+      <path id="c1" class="wire" pathLength="1" d="M 230 346 L 262 346" data-t="900"/>
+      <path id="c2" class="wire hot" pathLength="1" d="M 452 346 L 484 346" data-t="2400"/>
+      <path id="c3" class="wire" pathLength="1" d="M 674 330 C 720 330, 726 234, 772 234" data-t="4000"/>
+      <path id="c4" class="wire" pathLength="1" d="M 972 234 L 1018 234" data-t="5600"/>
+      <path id="c5" class="wire hot" pathLength="1" d="M 674 362 C 720 362, 726 478, 772 478" data-t="7200"/>
+      <path id="c6" class="wire" pathLength="1" d="M 1129 420 L 1129 292" data-t="8800"/>
+      <text class="wlabel" x="690" y="226" data-t="4100">above 80%</text>
+      <text class="wlabel" x="682" y="520" data-t="7300">80% or less</text>
+      <text class="wlabel" x="1141" y="362" data-t="8900">any time</text>
       <circle class="pulse" r="5" data-t="2700"><animateMotion dur="1.0s" repeatCount="indefinite" begin="indefinite"><mpath href="#c2"/></animateMotion></circle>
-      <circle class="pulse" r="5" data-t="7500"><animateMotion dur="1.4s" repeatCount="indefinite" begin="indefinite"><mpath href="#c5"/></animateMotion></circle>
+      <circle class="pulse" r="5" data-t="7500"><animateMotion dur="1.3s" repeatCount="indefinite" begin="indefinite"><mpath href="#c5"/></animateMotion></circle>
     </svg>
-    <div class="node ok rev" data-t="300" style="left:40px;top:248px;width:190px;height:116px">
+    <div class="node ok rev" data-t="300" style="left:40px;top:288px;width:190px;height:116px">
       <div class="ico"><svg viewBox="0 0 512 512" fill="none"><rect x="96" y="56" width="320" height="400" rx="32" fill="#FABFBA"/><path d="M150 170L190 210L262 138" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><rect x="290" y="160" width="80" height="26" rx="13" fill="#fff"/><path d="M160 300L220 360M220 300L160 360" stroke="#FF5F46" stroke-width="30" stroke-linecap="round"/><rect x="290" y="318" width="80" height="26" rx="13" fill="#fff"/></svg></div><div><div class="name">Staging gate passed</div><div class="desc">The only way into prod</div></div></div>
-    <div class="node db rev" data-t="1000" style="left:262px;top:248px;width:190px;height:116px">
-      <span class="badge">main only</span>
-      <div class="ico"><svg viewBox="0 0 512 512" fill="none"><path d="M112 48H320L400 128V440C400 454 390 464 376 464H112C98 464 88 454 88 440V72C88 58 98 48 112 48Z" fill="#FABFBA"/><path d="M320 48V128H400Z" fill="#FF5F46"/><rect x="144" y="200" width="200" height="26" rx="13" fill="#FF5F46"/><rect x="144" y="262" width="160" height="26" rx="13" fill="#fff"/><rect x="144" y="324" width="200" height="26" rx="13" fill="#fff"/><rect x="144" y="386" width="120" height="26" rx="13" fill="#fff"/></svg></div><div><div class="name">Plan</div><div class="desc">prod environment, optional approval</div></div></div>
-    <div class="node db rev" data-t="2500" style="left:484px;top:248px;width:190px;height:116px">
-      <span class="badge on">protected</span>
+    <div class="node db rev" data-t="1000" style="left:262px;top:288px;width:190px;height:116px">
+      <span class="badge">prod data</span>
       <div class="ico"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z" fill="#FF5F46"/>
 <path d="M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z" fill="#FABFBA"/>
 <path d="M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z" fill="#FF5F46"/>
-</svg></div><div><div class="name">Deploy the plan</div><div class="desc">prevent_destroy keeps the prod agent</div></div></div>
-    <div class="node hero rev" data-t="4100" style="left:706px;top:248px;width:190px;height:116px">
-      <div class="ico"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z" fill="#FF5F46"/>
-<path d="M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z" fill="#FABFBA"/>
-<path d="M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z" fill="#FF5F46"/>
-</svg></div><div><div class="name">Prod agent</div><div class="desc">Business users ask in plain language</div></div></div>
-    <div class="node db rev" data-t="5500" style="left:928px;top:248px;width:312px;height:116px">
+</svg></div><div><div class="name">Release candidate</div><div class="desc">Second agent on prod data, owners only</div></div></div>
+    <div class="node hero rev" data-t="2500" style="left:484px;top:288px;width:190px;height:116px">
+      <span class="badge on">gate</span>
       <div class="ico"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M220.408 401.342L362.785 257.242L220.408 113.143L220.408 56L299.582 56L299.582 136.544L314.387 142.792L370.291 85.8379L426.713 143.32L370.807 200.274L376.941 215.356H456.002V296.644H376.941L370.807 311.726L426.713 368.68L370.291 426.162L314.385 369.208L299.582 375.456L299.582 456H220.408L220.408 401.342Z" fill="#FABFBA"/>
 <path d="M156.584 100.984V100.722L308.78 256.001L156.584 411.281V411.004L141.711 426.159L85.2895 368.676L141.196 311.722L135.061 296.641H56V215.352H135.061L141.196 200.271L85.2895 143.317L141.711 85.8345L156.584 100.984Z" fill="#FF5F46"/>
-</svg></div><div><div class="name">Check on prod data</div><div class="desc">Same benchmarks after the deployment; emails the team if they fail</div></div></div>
-    <div class="node ext rev" data-t="7100" style="left:928px;top:476px;width:312px;height:108px">
-      <div class="ico"><svg viewBox="0 0 512 512" fill="none"><rect x="176" y="176" width="160" height="160" rx="24" fill="#FF5F46"/><path d="M96 256C96 168 168 96 256 96C318 96 372 132 398 184" stroke="#FABFBA" stroke-width="34" stroke-linecap="round"/><path d="M416 256C416 344 344 416 256 416C194 416 140 380 114 328" stroke="#FABFBA" stroke-width="34" stroke-linecap="round"/><path d="M408 120V196H332" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 392V316H180" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="name">On demand</div><div class="desc">Run the benchmarks in dev, staging or prod; or add a schedule</div></div></div>
+</svg></div><div><div class="name">Benchmark gate</div><div class="desc">Every question, on the candidate</div></div></div>
+    <div class="node db rev" data-t="4100" style="left:772px;top:176px;width:200px;height:116px">
+      <span class="badge on">protected</span>
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none"><path d="M112 48H320L400 128V440C400 454 390 464 376 464H112C98 464 88 454 88 440V72C88 58 98 48 112 48Z" fill="#FABFBA"/><path d="M320 48V128H400Z" fill="#FF5F46"/><rect x="144" y="200" width="200" height="26" rx="13" fill="#FF5F46"/><rect x="144" y="262" width="160" height="26" rx="13" fill="#fff"/><rect x="144" y="324" width="200" height="26" rx="13" fill="#fff"/><rect x="144" y="386" width="120" height="26" rx="13" fill="#fff"/></svg></div><div><div class="name">Update prod agent</div><div class="desc">Plan, deploy: same agent, link and history</div></div></div>
+    <div class="node hero rev" data-t="5700" style="left:1018px;top:176px;width:222px;height:116px">
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z" fill="#FF5F46"/>
+<path d="M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z" fill="#FABFBA"/>
+<path d="M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z" fill="#FF5F46"/>
+</svg></div><div><div class="name">Prod agent</div><div class="desc">Users ask it; benchmarks re-checked after the update</div></div></div>
+    <div class="node bad rev" data-t="7300" style="left:772px;top:420px;width:200px;height:116px">
+      <div class="ico mail"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="2"/><path d="M4 7l8 6 8-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div><div class="name">Prod untouched</div><div class="desc">Team emailed; candidate kept to debug</div></div></div>
+    <div class="chip rev" data-t="7600" style="left:772px;top:552px">real run: <code>7/20 = 35%</code>, stopped</div>
+    <div class="node ext rev" data-t="8900" style="left:1018px;top:420px;width:222px;height:116px">
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none"><rect x="176" y="176" width="160" height="160" rx="24" fill="#FF5F46"/><path d="M96 256C96 168 168 96 256 96C318 96 372 132 398 184" stroke="#FABFBA" stroke-width="34" stroke-linecap="round"/><path d="M416 256C416 344 344 416 256 416C194 416 140 380 114 328" stroke="#FABFBA" stroke-width="34" stroke-linecap="round"/><path d="M408 120V196H332" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 392V316H180" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="name">On demand</div><div class="desc">Run the benchmarks in any environment; or add a schedule</div></div></div>
   </section>
 
   <!-- ============ PART 4: COMPONENTS (what runs each step) ============ -->
@@ -525,7 +535,7 @@
 <path d="M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z" fill="#FF5F46"/>
 <path d="M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z" fill="#FABFBA"/>
 <path d="M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z" fill="#FF5F46"/>
-</svg></div><div><div class="name">Genie Agent</div><div class="desc">Deployed with its 20 benchmarks; users ask it questions</div></div></div>
+</svg></div><div><div class="name">Genie Agent</div><div class="desc">Deployed with 20 benchmarks; in prod, first as a candidate</div></div></div>
     <div class="node db cmp rev" data-t="8700" style="left:774px;top:448px;width:200px;height:124px"><span class="sb">6 gate</span>
       <div class="ico"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M220.408 401.342L362.785 257.242L220.408 113.143L220.408 56L299.582 56L299.582 136.544L314.387 142.792L370.291 85.8379L426.713 143.32L370.807 200.274L376.941 215.356H456.002V296.644H376.941L370.807 311.726L426.713 368.68L370.291 426.162L314.385 369.208L299.582 375.456L299.582 456H220.408L220.408 401.342Z" fill="#FABFBA"/>
@@ -559,12 +569,13 @@ const CAPS = {
       [4600, 'Accuracy is <b>correct answers divided by benchmarks</b>'],
       [6500, 'A real failing run: <b>16 of 20 is 80%</b>, which is not above 80%'],
       [8000, 'The report lists <b>each failing question and its reason</b>, in CI and in the email']],
-  4: [[0, 'Prod is reached <b>only after the staging gate passed</b>'],
-      [900, 'Plan in the prod environment, <b>limited to main</b>, with optional approval'],
-      [2400, 'Deploy the plan; <b>prevent_destroy</b> stops anything that would delete the prod agent'],
-      [4000, 'Business users ask the <b>prod agent</b>'],
-      [5400, 'The same benchmarks then run on <b>prod data</b>'],
-      [7100, 'And <b>on demand</b> at any time, or on a schedule if you add one']],
+  4: [[0, 'Staging passed: before any user sees the change, it is tested <b>on prod data</b>'],
+      [900, 'Deploy it as a <b>release candidate</b>: a second agent on prod data that only owners can open'],
+      [2400, 'The <b>benchmark gate</b> runs every question on the candidate'],
+      [4000, '<b>Above 80%</b>: update the <b>prod agent in place</b>, so users keep the same agent, link and history'],
+      [5600, 'Users ask the prod agent; the same benchmarks are <b>re-checked</b> after the update'],
+      [7200, '<b>80% or less</b>: the prod agent is <b>never touched</b>; the team is emailed and the candidate stays for debugging'],
+      [8800, 'And <b>on demand</b> at any time, or on a schedule if you add one']],
   5: [[0, 'The components: <b>GitHub</b> runs the pipeline, <b>Databricks</b> runs the agent and the gate'],
       [300, '<b>1</b> A pull request or a merge in the <b>Git repository</b> starts a workflow'],
       [1500, '<b>2</b> <b>GitHub Actions</b> runs the workflow and the unit tests on a runner'],

@@ -2,8 +2,8 @@
 # and a benchmark gate that blocks promotion when accuracy is not above the threshold.
 #
 #   pull request  -> deploy to dev,     run the benchmarks, fail the check below the threshold
-#   merge to main -> deploy to staging, run the benchmarks, promote to prod only if they pass,
-#                    then check the agent on prod data
+#   merge to main -> deploy to staging, run the benchmarks; if they pass, deploy a release candidate on
+#                    prod data and run the benchmarks again; only then update the prod agent
 #
 # Workspace URL and credentials come from the environment (DATABRICKS_HOST, OIDC or a profile),
 # so the same bundle deploys to one workspace or to three.
@@ -35,6 +35,9 @@ variables:
   owners_group:
     description: Group that can manage everything this bundle deploys (CAN MANAGE), next to the deploying service principal
     default: admins
+  title_suffix:
+    description: Added to the agent's title (the candidate target sets it)
+    default: ""
 
 targets:
   dev:
@@ -49,6 +52,18 @@ targets:
       root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: staging
+
+  # Release candidate: a second copy of the agent on prod data, visible only to owners_group. The release
+  # workflow deploys it and runs the gate on it before the prod agent is touched; it stays deployed between
+  # releases (updated in place), so a failing candidate can be inspected.
+  candidate:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: prod
+      title_suffix: " (release candidate)"
+      agent_users_group: ${var.owners_group}
 
   prod:
     mode: production

@@ -9,7 +9,7 @@ on:
       environment:
         description: Environment to test
         type: choice
-        options: [prod, staging, dev]
+        options: [prod, candidate, staging, dev]
         default: prod
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
     name: Genie benchmarks (${{ inputs.environment }})
     if: vars.GENIE_CICD_ENABLED == 'true'
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment }}
+    environment: ${{ inputs.environment == 'candidate' && 'prod' || inputs.environment }} # the candidate uses the prod settings
     env:
       DATABRICKS_AUTH_TYPE: github-oidc
       DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
