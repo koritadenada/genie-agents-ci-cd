@@ -8,9 +8,10 @@ Copy this repository, point it at your workspace and your agent, and the pipelin
 [Declarative Automation Bundles](https://docs.databricks.com/aws/en/dev-tools/bundles/) and the Databricks CLI, and runs
 on Databricks on AWS, Azure and Google Cloud.
 
-![Genie Agents CI/CD: pull request to dev, release to staging with the benchmark gate, promotion to prod](docs/cicd-pipeline.gif)
+[![Genie Agents CI/CD: pull request to dev, release to staging with the benchmark gate, promotion to prod, and the components that run each step](docs/cicd-pipeline.gif)](https://koritadenada.github.io/genie-agents-ci-cd/)
 
-The same diagram, interactive: open [`docs/cicd-pipeline.html`](docs/cicd-pipeline.html) in a browser (click a tab to open a part).
+The same diagram, interactive: **[koritadenada.github.io/genie-agents-ci-cd](https://koritadenada.github.io/genie-agents-ci-cd/)**
+(click a tab to open a part; the **Components** tab shows which GitHub and Databricks component runs each step).
 
 ## What is in here
 
@@ -24,7 +25,7 @@ The same diagram, interactive: open [`docs/cicd-pipeline.html`](docs/cicd-pipeli
 | `scripts/plan.sh` | Writes the deployment plan for a target to `plan-<target>.json` and lists the planned changes. |
 | `scripts/pull_agent.py` | Pulls changes made to your dev agent in the UI back into `sales_agent.genie.yml`. |
 | `scripts/seed_demo_data.py` | Example only: creates the `customers` and `orders` tables from `samples.tpch`. |
-| `docs/` | The animated pipeline diagram (`cicd-pipeline.html`, built from `cicd-pipeline_template.html`) and its GIF. |
+| `docs/` | The animated pipeline diagram (`cicd-pipeline.html`, built from `cicd-pipeline_template.html`) and its GIF, published with GitHub Pages. |
 | `tests/` | Unit tests for the gate decision and the pull normalization (`pytest`). |
 | `.github/workflows/genie-pr.yml` | Pull request: unit tests, deploy to dev, run the benchmarks. |
 | `.github/workflows/genie-release.yml` | Merge to `main`: plan and deploy to staging, run the gate, then plan and deploy to prod and check it on prod data. |
