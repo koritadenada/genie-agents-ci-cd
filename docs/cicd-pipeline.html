@@ -196,6 +196,22 @@
   .dec .fail { background:var(--lava); color:#fff; font-weight:700; font-size:14px; padding:4px 12px; border-radius:999px; letter-spacing:.04em; }
   .loopnote { position:absolute; font-size:12.5px; color:var(--muted); }
   .loopnote b { color:var(--navy); }
+  /* components view */
+  .zone { position:absolute; border:1.5px dashed var(--line2); border-radius:18px; background:#FCFDFD; }
+  .zone.dbx { border-color:#F7B4AA; background:#FFFBFA; }
+  .zone.gh { border-color:#9FB2BA; background:#F8FAFB; }
+  .zone .zl { position:absolute; top:-12px; left:18px; background:#fff; padding:2px 10px; border-radius:999px; font-size:11.5px;
+    font-weight:700; letter-spacing:.07em; text-transform:uppercase; border:1px solid var(--line); }
+  .zone.dbx .zl { color:var(--lava); border-color:#F7B4AA; } .zone.gh .zl { color:var(--navy); border-color:#9FB2BA; }
+  .zone .zn { position:absolute; top:-10px; right:18px; background:#fff; padding:1px 8px; font-size:11.5px; color:var(--muted); }
+  .cmp { padding:14px 14px; gap:10px; align-items:flex-start; }
+  .cmp .ico { flex:0 0 34px; width:34px; height:34px; } .cmp .ico svg { width:34px; height:34px; }
+  .cmp .name { font-size:14px; } .cmp .desc { font-size:12px; }
+  .cmp code { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--navy); }
+  .sb { position:absolute; left:12px; top:-12px; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px;
+    background:var(--lava); color:#fff; letter-spacing:.02em; }
+  .chip .ki { display:inline-block; width:16px; height:16px; vertical-align:-3px; margin-right:6px; }
+  .chip .ki svg { width:16px; height:16px; }
 </style>
 </head>
 <body>
@@ -213,6 +229,7 @@
       <div class="pill" data-p="2"><b>2</b>Release to staging</div>
       <div class="pill" data-p="3"><b>2b</b>Benchmark gate</div>
       <div class="pill" data-p="4"><b>3</b>Promote to prod</div>
+      <div class="pill" data-p="5"><b>4</b>Components</div>
     </div>
   </div>
 
@@ -446,6 +463,78 @@
       <div class="ico"><svg viewBox="0 0 512 512" fill="none"><rect x="176" y="176" width="160" height="160" rx="24" fill="#FF5F46"/><path d="M96 256C96 168 168 96 256 96C318 96 372 132 398 184" stroke="#FABFBA" stroke-width="34" stroke-linecap="round"/><path d="M416 256C416 344 344 416 256 416C194 416 140 380 114 328" stroke="#FABFBA" stroke-width="34" stroke-linecap="round"/><path d="M408 120V196H332" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 392V316H180" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="name">On demand</div><div class="desc">Run the benchmarks in dev, staging or prod; or add a schedule</div></div></div>
   </section>
 
+  <!-- ============ PART 4: COMPONENTS (what runs each step) ============ -->
+  <section class="scene" data-scene="4" data-dur="14000">
+    <div class="stitle rev" data-t="0"><div class="k">Part 4</div><div class="h">What it is built with, and what runs each step</div></div>
+    <div class="zone gh rev" data-t="0" style="left:40px;top:160px;width:1200px;height:168px"><span class="zl">GitHub</span><span class="zn">repository, Actions, environments</span></div>
+    <div class="zone dbx rev" data-t="0" style="left:40px;top:404px;width:1200px;height:206px"><span class="zl">Databricks workspace</span><span class="zn">one per environment, or one shared</span></div>
+    <svg class="wires" viewBox="0 0 1280 720">
+      <path id="k1" class="wire" pathLength="1" d="M 272 246 L 306 246" data-t="1500"/>
+      <path id="k2" class="wire" pathLength="1" d="M 506 246 L 540 246" data-t="3000"/>
+      <path id="k3" class="wire" pathLength="1" d="M 740 246 L 774 246" data-t="4500"/>
+      <path id="k4" class="wire hot" pathLength="1" d="M 830 300 C 830 380, 640 370, 640 448" data-t="6200"/>
+      <path id="k5" class="wire" pathLength="1" d="M 540 510 L 506 510" data-t="6900"/>
+      <path id="k6" class="wire" pathLength="1" d="M 306 510 L 272 510" data-t="7200"/>
+      <path id="k7" class="wire hot" pathLength="1" d="M 918 300 L 918 448" data-t="8500"/>
+      <path id="k8" class="wire hot" pathLength="1" d="M 774 510 L 740 510" data-t="9300"/>
+      <path id="k9" class="wire hot" pathLength="1" d="M 974 510 L 1008 510" data-t="11000"/>
+      <path id="k10" class="wire" pathLength="1" d="M 962 448 C 962 380, 1108 380, 1108 300" data-t="11300"/>
+      <text class="wlabel" x="684" y="384" text-anchor="middle" data-t="6200">bundle deploy</text>
+      <text class="wlabel" x="926" y="384" data-t="8500">bundle run</text>
+      <text class="wlabel" x="1060" y="372" data-t="11300">report</text>
+      <circle class="pulse" r="5" data-t="6300"><animateMotion dur="1.4s" repeatCount="indefinite" begin="indefinite"><mpath href="#k4"/></animateMotion></circle>
+      <circle class="pulse" r="5" data-t="8600"><animateMotion dur="1.2s" repeatCount="indefinite" begin="indefinite"><mpath href="#k7"/></animateMotion></circle>
+    </svg>
+
+    <div class="node ext cmp rev" data-t="300" style="left:72px;top:196px;width:200px;height:104px"><span class="sb">1 trigger</span>
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none"><path d="M160 112V400" stroke="#FABFBA" stroke-width="36" stroke-linecap="round"/><path d="M352 176C352 272 160 256 160 344" stroke="#FABFBA" stroke-width="36" stroke-linecap="round"/><circle cx="160" cy="112" r="52" fill="#FF5F46"/><circle cx="352" cy="160" r="52" fill="#FF5F46"/><circle cx="160" cy="400" r="52" fill="#FF5F46"/></svg></div><div><div class="name">Git repository</div><div class="desc">Agent, benchmarks and workflows as code</div></div></div>
+    <div class="node ext cmp rev" data-t="1600" style="left:306px;top:196px;width:200px;height:104px"><span class="sb">2 test</span>
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none"><rect x="176" y="176" width="160" height="160" rx="24" fill="#FF5F46"/><path d="M96 256C96 168 168 96 256 96C318 96 372 132 398 184" stroke="#FABFBA" stroke-width="34" stroke-linecap="round"/><path d="M416 256C416 344 344 416 256 416C194 416 140 380 114 328" stroke="#FABFBA" stroke-width="34" stroke-linecap="round"/><path d="M408 120V196H332" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 392V316H180" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="name">GitHub Actions</div><div class="desc">Runs the workflows and <code>pytest</code> on a runner</div></div></div>
+    <div class="node ext cmp rev" data-t="3100" style="left:540px;top:196px;width:200px;height:104px"><span class="sb">3 sign in</span>
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none"><path d="M256 48L432 112V248C432 352 360 428 256 464C152 428 80 352 80 248V112Z" fill="#FABFBA"/><path d="M180 256L236 312L340 200" stroke="#FF5F46" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="name">Environments</div><div class="desc">dev, staging, prod: settings, main only, optional approval</div></div></div>
+    <div class="node db cmp rev" data-t="4600" style="left:774px;top:196px;width:200px;height:104px"><span class="sb">4 plan, deploy</span>
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none"><rect x="48" y="88" width="416" height="336" rx="32" fill="#FABFBA"/><rect x="48" y="88" width="416" height="64" rx="32" fill="#FF5F46"/><rect x="48" y="120" width="416" height="32" fill="#FF5F46"/><path d="M128 224L192 280L128 336" stroke="#fff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><rect x="224" y="320" width="144" height="32" rx="16" fill="#fff"/></svg></div><div><div class="name">Databricks CLI</div><div class="desc">Declarative Automation Bundles: plan, deploy</div></div></div>
+    <div class="node ext cmp rev" data-t="11400" style="left:1008px;top:196px;width:200px;height:104px"><span class="sb">7 decide</span>
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none"><rect x="96" y="56" width="320" height="400" rx="32" fill="#FABFBA"/><path d="M150 170L190 210L262 138" stroke="#FF5F46" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><rect x="290" y="160" width="80" height="26" rx="13" fill="#fff"/><path d="M160 300L220 360M220 300L160 360" stroke="#FF5F46" stroke-width="30" stroke-linecap="round"/><rect x="290" y="318" width="80" height="26" rx="13" fill="#fff"/></svg></div><div><div class="name">Workflow result</div><div class="desc">Required check blocks the merge; a failed job stops the release</div></div></div>
+
+    <div class="chip rev" data-t="3300" style="left:72px;top:344px"><span class="ki"><svg viewBox="0 0 512 512" fill="none"><circle cx="176" cy="256" r="112" fill="#FABFBA"/><circle cx="176" cy="256" r="44" fill="#fff"/><path d="M280 256H448M400 256V328M448 256V312" stroke="#FF5F46" stroke-width="40" stroke-linecap="round"/></svg></span>GitHub OIDC token, then the environment's <b>service principal</b>: no stored secret</div>
+
+    <div class="node db cmp rev" data-t="7300" style="left:72px;top:448px;width:200px;height:124px">
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M255.38 185.263L194.172 220.632V291.368L255.38 326.737L316.588 291.368V220.632L255.38 185.263Z" fill="#FF5F46"/>
+<path d="M384.434 181.579H454.86L419.462 120.421L384.434 181.579Z" fill="#FF5F46"/>
+<path d="M384.434 330.79L419.831 391.947L455.229 330.79H384.434Z" fill="#FF5F46"/>
+<path d="M219.98 466H290.407L255.009 404.842L219.98 466Z" fill="#FF5F46"/>
+<path d="M55.5312 330.79L90.9288 391.947L126.326 330.79H55.5312Z" fill="#FF5F46"/>
+<path d="M55.5312 181.579H125.958L90.5601 120.421L55.5312 181.579Z" fill="#FF5F46"/>
+<path d="M219.98 46L255.378 107.158L290.776 46H219.98Z" fill="#FF5F46"/>
+<path d="M322.487 58.1582L281.559 128.895L352.354 169.79L393.282 99.0529L322.487 58.1582Z" fill="#FABFBA"/>
+<path d="M460.392 215.105H378.535V296.895H460.392V215.105Z" fill="#FABFBA"/>
+<path d="M352.354 342.579L281.559 383.474L322.487 454.211L393.282 413.316L352.354 342.579Z" fill="#FABFBA"/>
+<path d="M158.038 342.579L117.109 413.316L187.905 454.211L228.833 383.474L158.038 342.579Z" fill="#FABFBA"/>
+<path d="M131.857 215.105H50V296.895H131.857V215.105Z" fill="#FABFBA"/>
+<path d="M187.905 58.1582L117.109 99.0529L158.038 169.79L228.833 128.895L187.905 58.1582Z" fill="#FABFBA"/>
+</svg></div><div><div class="name">Unity Catalog</div><div class="desc">One catalog per environment; grants to each service principal</div></div></div>
+    <div class="node db cmp rev" data-t="7000" style="left:306px;top:448px;width:200px;height:124px">
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M152 448L448 448V272L152 272C103.399 272 64 311.399 64 360C64 408.601 103.399 448 152 448ZM152 400C174.091 400 192 382.091 192 360C192 337.909 174.091 320 152 320C129.909 320 112 337.909 112 360C112 382.091 129.909 400 152 400Z" fill="#FF5F46"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M360 240C408.601 240 448 200.601 448 152C448 103.399 408.601 64 360 64L64 64V240L360 240ZM360 192C382.091 192 400 174.091 400 152C400 129.909 382.091 112 360 112C337.909 112 320 129.909 320 152C320 174.091 337.909 192 360 192Z" fill="#FABFBA"/>
+</svg></div><div><div class="name">SQL warehouse</div><div class="desc">Serverless; runs the SQL Genie writes</div></div></div>
+    <div class="node hero cmp rev" data-t="6400" style="left:540px;top:448px;width:200px;height:124px"><span class="sb">5 serve</span>
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z" fill="#FF5F46"/>
+<path d="M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z" fill="#FABFBA"/>
+<path d="M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z" fill="#FF5F46"/>
+</svg></div><div><div class="name">Genie Agent</div><div class="desc">Deployed with its 20 benchmarks; users ask it questions</div></div></div>
+    <div class="node db cmp rev" data-t="8700" style="left:774px;top:448px;width:200px;height:124px"><span class="sb">6 gate</span>
+      <div class="ico"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M220.408 401.342L362.785 257.242L220.408 113.143L220.408 56L299.582 56L299.582 136.544L314.387 142.792L370.291 85.8379L426.713 143.32L370.807 200.274L376.941 215.356H456.002V296.644H376.941L370.807 311.726L426.713 368.68L370.291 426.162L314.385 369.208L299.582 375.456L299.582 456H220.408L220.408 401.342Z" fill="#FABFBA"/>
+<path d="M156.584 100.984V100.722L308.78 256.001L156.584 411.281V411.004L141.711 426.159L85.2895 368.676L141.196 311.722L135.061 296.641H56V215.352H135.061L141.196 200.271L85.2895 143.317L141.711 85.8345L156.584 100.984Z" fill="#FF5F46"/>
+</svg></div><div><div class="name">Lakeflow Job</div><div class="desc">Serverless task: benchmark API (Beta), accuracy above 80%</div></div></div>
+    <div class="node bad cmp rev" data-t="11100" style="left:1008px;top:448px;width:200px;height:124px">
+      <div class="ico mail"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="2"/><path d="M4 7l8 6 8-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div><div class="name">Email on failure</div><div class="desc">Job notification with each failing question</div></div></div>
+  </section>
+
   <div class="cap"><div class="bar"></div><div class="txt" id="cap"></div></div>
   <div class="hint">Space: pause &nbsp; Left/Right: part</div>
 </div></div>
@@ -475,7 +564,15 @@ const CAPS = {
       [2400, 'Deploy the plan; <b>prevent_destroy</b> stops anything that would delete the prod agent'],
       [4000, 'Business users ask the <b>prod agent</b>'],
       [5400, 'The same benchmarks then run on <b>prod data</b>'],
-      [7100, 'And <b>on demand</b> at any time, or on a schedule if you add one']]
+      [7100, 'And <b>on demand</b> at any time, or on a schedule if you add one']],
+  5: [[0, 'The components: <b>GitHub</b> runs the pipeline, <b>Databricks</b> runs the agent and the gate'],
+      [300, '<b>1</b> A pull request or a merge in the <b>Git repository</b> starts a workflow'],
+      [1500, '<b>2</b> <b>GitHub Actions</b> runs the workflow and the unit tests on a runner'],
+      [3000, '<b>3</b> The <b>environment</b> signs in to Databricks with OIDC as its own <b>service principal</b>'],
+      [4500, '<b>4</b> The <b>Databricks CLI</b> plans and deploys the bundle'],
+      [6200, '<b>5</b> The <b>Genie Agent</b> is deployed; its SQL runs on the <b>warehouse</b> over <b>Unity Catalog</b> tables'],
+      [8500, '<b>6</b> A serverless <b>Lakeflow Job</b> runs the benchmarks on the agent and checks accuracy'],
+      [11000, '<b>7</b> On failure the job <b>emails the team</b>, and the <b>workflow fails</b>: the merge is blocked or the release stops']]
 };
 const scenes = [...document.querySelectorAll('.scene')];
 const capEl = document.getElementById('cap');

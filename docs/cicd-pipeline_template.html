@@ -196,6 +196,22 @@
   .dec .fail { background:var(--lava); color:#fff; font-weight:700; font-size:14px; padding:4px 12px; border-radius:999px; letter-spacing:.04em; }
   .loopnote { position:absolute; font-size:12.5px; color:var(--muted); }
   .loopnote b { color:var(--navy); }
+  /* components view */
+  .zone { position:absolute; border:1.5px dashed var(--line2); border-radius:18px; background:#FCFDFD; }
+  .zone.dbx { border-color:#F7B4AA; background:#FFFBFA; }
+  .zone.gh { border-color:#9FB2BA; background:#F8FAFB; }
+  .zone .zl { position:absolute; top:-12px; left:18px; background:#fff; padding:2px 10px; border-radius:999px; font-size:11.5px;
+    font-weight:700; letter-spacing:.07em; text-transform:uppercase; border:1px solid var(--line); }
+  .zone.dbx .zl { color:var(--lava); border-color:#F7B4AA; } .zone.gh .zl { color:var(--navy); border-color:#9FB2BA; }
+  .zone .zn { position:absolute; top:-10px; right:18px; background:#fff; padding:1px 8px; font-size:11.5px; color:var(--muted); }
+  .cmp { padding:14px 14px; gap:10px; align-items:flex-start; }
+  .cmp .ico { flex:0 0 34px; width:34px; height:34px; } .cmp .ico svg { width:34px; height:34px; }
+  .cmp .name { font-size:14px; } .cmp .desc { font-size:12px; }
+  .cmp code { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--navy); }
+  .sb { position:absolute; left:12px; top:-12px; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px;
+    background:var(--lava); color:#fff; letter-spacing:.02em; }
+  .chip .ki { display:inline-block; width:16px; height:16px; vertical-align:-3px; margin-right:6px; }
+  .chip .ki svg { width:16px; height:16px; }
 </style>
 </head>
 <body>
@@ -211,6 +227,7 @@
       <div class="pill" data-p="2"><b>2</b>Release to staging</div>
       <div class="pill" data-p="3"><b>2b</b>Benchmark gate</div>
       <div class="pill" data-p="4"><b>3</b>Promote to prod</div>
+      <div class="pill" data-p="5"><b>4</b>Components</div>
     </div>
   </div>
 
@@ -394,6 +411,54 @@
       <div class="ico">{{I_CICD}}</div><div><div class="name">On demand</div><div class="desc">Run the benchmarks in dev, staging or prod; or add a schedule</div></div></div>
   </section>
 
+  <!-- ============ PART 4: COMPONENTS (what runs each step) ============ -->
+  <section class="scene" data-scene="4" data-dur="14000">
+    <div class="stitle rev" data-t="0"><div class="k">Part 4</div><div class="h">What it is built with, and what runs each step</div></div>
+    <div class="zone gh rev" data-t="0" style="left:40px;top:160px;width:1200px;height:168px"><span class="zl">GitHub</span><span class="zn">repository, Actions, environments</span></div>
+    <div class="zone dbx rev" data-t="0" style="left:40px;top:404px;width:1200px;height:206px"><span class="zl">Databricks workspace</span><span class="zn">one per environment, or one shared</span></div>
+    <svg class="wires" viewBox="0 0 1280 720">
+      <path id="k1" class="wire" pathLength="1" d="M 272 246 L 306 246" data-t="1500"/>
+      <path id="k2" class="wire" pathLength="1" d="M 506 246 L 540 246" data-t="3000"/>
+      <path id="k3" class="wire" pathLength="1" d="M 740 246 L 774 246" data-t="4500"/>
+      <path id="k4" class="wire hot" pathLength="1" d="M 830 300 C 830 380, 640 370, 640 448" data-t="6200"/>
+      <path id="k5" class="wire" pathLength="1" d="M 540 510 L 506 510" data-t="6900"/>
+      <path id="k6" class="wire" pathLength="1" d="M 306 510 L 272 510" data-t="7200"/>
+      <path id="k7" class="wire hot" pathLength="1" d="M 918 300 L 918 448" data-t="8500"/>
+      <path id="k8" class="wire hot" pathLength="1" d="M 774 510 L 740 510" data-t="9300"/>
+      <path id="k9" class="wire hot" pathLength="1" d="M 974 510 L 1008 510" data-t="11000"/>
+      <path id="k10" class="wire" pathLength="1" d="M 962 448 C 962 380, 1108 380, 1108 300" data-t="11300"/>
+      <text class="wlabel" x="684" y="384" text-anchor="middle" data-t="6200">bundle deploy</text>
+      <text class="wlabel" x="926" y="384" data-t="8500">bundle run</text>
+      <text class="wlabel" x="1060" y="372" data-t="11300">report</text>
+      <circle class="pulse" r="5" data-t="6300"><animateMotion dur="1.4s" repeatCount="indefinite" begin="indefinite"><mpath href="#k4"/></animateMotion></circle>
+      <circle class="pulse" r="5" data-t="8600"><animateMotion dur="1.2s" repeatCount="indefinite" begin="indefinite"><mpath href="#k7"/></animateMotion></circle>
+    </svg>
+
+    <div class="node ext cmp rev" data-t="300" style="left:72px;top:196px;width:200px;height:104px"><span class="sb">1 trigger</span>
+      <div class="ico">{{I_GIT}}</div><div><div class="name">Git repository</div><div class="desc">Agent, benchmarks and workflows as code</div></div></div>
+    <div class="node ext cmp rev" data-t="1600" style="left:306px;top:196px;width:200px;height:104px"><span class="sb">2 test</span>
+      <div class="ico">{{I_CICD}}</div><div><div class="name">GitHub Actions</div><div class="desc">Runs the workflows and <code>pytest</code> on a runner</div></div></div>
+    <div class="node ext cmp rev" data-t="3100" style="left:540px;top:196px;width:200px;height:104px"><span class="sb">3 sign in</span>
+      <div class="ico">{{I_SHIELD}}</div><div><div class="name">Environments</div><div class="desc">dev, staging, prod: settings, main only, optional approval</div></div></div>
+    <div class="node db cmp rev" data-t="4600" style="left:774px;top:196px;width:200px;height:104px"><span class="sb">4 plan, deploy</span>
+      <div class="ico">{{I_TERMINAL}}</div><div><div class="name">Databricks CLI</div><div class="desc">Declarative Automation Bundles: plan, deploy</div></div></div>
+    <div class="node ext cmp rev" data-t="11400" style="left:1008px;top:196px;width:200px;height:104px"><span class="sb">7 decide</span>
+      <div class="ico">{{I_CHECK}}</div><div><div class="name">Workflow result</div><div class="desc">Required check blocks the merge; a failed job stops the release</div></div></div>
+
+    <div class="chip rev" data-t="3300" style="left:72px;top:344px"><span class="ki">{{I_KEY}}</span>GitHub OIDC token, then the environment's <b>service principal</b>: no stored secret</div>
+
+    <div class="node db cmp rev" data-t="7300" style="left:72px;top:448px;width:200px;height:124px">
+      <div class="ico">{{I_UC}}</div><div><div class="name">Unity Catalog</div><div class="desc">One catalog per environment; grants to each service principal</div></div></div>
+    <div class="node db cmp rev" data-t="7000" style="left:306px;top:448px;width:200px;height:124px">
+      <div class="ico">{{I_DBSQL}}</div><div><div class="name">SQL warehouse</div><div class="desc">Serverless; runs the SQL Genie writes</div></div></div>
+    <div class="node hero cmp rev" data-t="6400" style="left:540px;top:448px;width:200px;height:124px"><span class="sb">5 serve</span>
+      <div class="ico">{{I_GENIE}}</div><div><div class="name">Genie Agent</div><div class="desc">Deployed with its 20 benchmarks; users ask it questions</div></div></div>
+    <div class="node db cmp rev" data-t="8700" style="left:774px;top:448px;width:200px;height:124px"><span class="sb">6 gate</span>
+      <div class="ico">{{I_JOBS}}</div><div><div class="name">Lakeflow Job</div><div class="desc">Serverless task: benchmark API (Beta), accuracy above 80%</div></div></div>
+    <div class="node bad cmp rev" data-t="11100" style="left:1008px;top:448px;width:200px;height:124px">
+      <div class="ico mail">{{I_ENV}}</div><div><div class="name">Email on failure</div><div class="desc">Job notification with each failing question</div></div></div>
+  </section>
+
   <div class="cap"><div class="bar"></div><div class="txt" id="cap"></div></div>
   <div class="hint">Space: pause &nbsp; Left/Right: part</div>
 </div></div>
@@ -423,7 +488,15 @@ const CAPS = {
       [2400, 'Deploy the plan; <b>prevent_destroy</b> stops anything that would delete the prod agent'],
       [4000, 'Business users ask the <b>prod agent</b>'],
       [5400, 'The same benchmarks then run on <b>prod data</b>'],
-      [7100, 'And <b>on demand</b> at any time, or on a schedule if you add one']]
+      [7100, 'And <b>on demand</b> at any time, or on a schedule if you add one']],
+  5: [[0, 'The components: <b>GitHub</b> runs the pipeline, <b>Databricks</b> runs the agent and the gate'],
+      [300, '<b>1</b> A pull request or a merge in the <b>Git repository</b> starts a workflow'],
+      [1500, '<b>2</b> <b>GitHub Actions</b> runs the workflow and the unit tests on a runner'],
+      [3000, '<b>3</b> The <b>environment</b> signs in to Databricks with OIDC as its own <b>service principal</b>'],
+      [4500, '<b>4</b> The <b>Databricks CLI</b> plans and deploys the bundle'],
+      [6200, '<b>5</b> The <b>Genie Agent</b> is deployed; its SQL runs on the <b>warehouse</b> over <b>Unity Catalog</b> tables'],
+      [8500, '<b>6</b> A serverless <b>Lakeflow Job</b> runs the benchmarks on the agent and checks accuracy'],
+      [11000, '<b>7</b> On failure the job <b>emails the team</b>, and the <b>workflow fails</b>: the merge is blocked or the release stops']]
 };
 const scenes = [...document.querySelectorAll('.scene')];
 const capEl = document.getElementById('cap');
