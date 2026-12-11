@@ -1,4 +1,4 @@
-from benchmark_gate import evaluate, failure, report
+from benchmark_gate import agent_url, evaluate, failure, report
 
 
 def run(status="DONE", total=20, correct=20):
@@ -48,3 +48,10 @@ def test_report_lists_failures():
     text = report("Sales Analytics", "staging", "run-1", evaluate(run(correct=16), [f], 80))
     assert "GENIE BENCHMARK GATE  FAILED" in text
     assert "1. [BAD] Revenue in 2025?" in text and "the query returned no rows" in text
+
+
+def test_report_links_the_agent():
+    url = agent_url("https://example.cloud.databricks.com/", "abc123")
+    assert url == "https://example.cloud.databricks.com/genie/rooms/abc123"
+    text = report("Sales Analytics (release candidate)", "candidate", "run-1", evaluate(run(correct=7), [], 80), url)
+    assert "Open the agent: https://example.cloud.databricks.com/genie/rooms/abc123" in text

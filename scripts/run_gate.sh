@@ -38,6 +38,7 @@ RESULT=$(echo "$LOGS" | sed -n 's/^GATE_RESULT_JSON //p' | tail -1)
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ -n "$RESULT" ]; then
   {
     echo "### Genie benchmark gate: $TARGET"
+    echo "$RESULT" | jq -r 'if .agent_url then "Agent: [\(.agent_name)](\(.agent_url))\n" else empty end'
     echo "$RESULT" | jq -r '"**\(if .passed then "Passed" else "Failed" end)**: accuracy \(.accuracy)% (\(.correct)/\(.total)), required above \(.min_accuracy)%"'
     echo
     echo "$RESULT" | jq -r 'if .reason then "Reason: \(.reason)\n" else empty end'

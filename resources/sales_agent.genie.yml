@@ -7,7 +7,7 @@
 resources:
   genie_spaces:
     sales_agent:
-      title: Sales Analytics
+      title: Sales Analytics${var.title_suffix}
       description: >-
         Revenue, orders, average order value and customers by region, country, market segment and order
         priority. For sales managers and analysts. Does not cover costs, margins or forecasts.
