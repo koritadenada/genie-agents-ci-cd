@@ -225,9 +225,9 @@
       <div class="pill" data-p="0"><b>&#8635;</b>Overview</div>
       <div class="pill" data-p="1"><b>1</b>Pull request</div>
       <div class="pill" data-p="2"><b>2</b>Staging (optional)</div>
-      <div class="pill" data-p="3"><b>2b</b>Benchmark gate</div>
-      <div class="pill" data-p="4"><b>3</b>Promote to prod</div>
-      <div class="pill" data-p="5"><b>4</b>Components</div>
+      <div class="pill" data-p="3"><b>3</b>Promote to prod</div>
+      <div class="pill" data-p="4"><b>4</b>Benchmark gate</div>
+      <div class="pill" data-p="5"><b>5</b>Components</div>
     </div>
   </div>
 
@@ -259,7 +259,7 @@
         <div><span>Benchmark gate</span><b class="always">above 80% or stop</b></div>
         <div><span>On failure</span><b>reasons + email</b></div></div>
     </div>
-    <div class="blk rev" data-t="2100" data-go="4" style="left:880px">
+    <div class="blk rev" data-t="2100" data-go="3" style="left:880px">
       <div class="num">3</div><div class="bt">Promote to prod</div><div class="bd">Test a release candidate on prod data first</div>
       <div class="icons">{{I_GENIE}}{{I_JOBS}}{{I_CHECK}}</div>
       <div class="run"><div class="lbl">What runs</div>
@@ -331,9 +331,45 @@
     <div class="chip rev" data-t="7600" style="left:994px;top:528px">real run: <code>16/20 = 80%</code>, not above</div>
   </section>
 
-  <!-- ============ PART 2b: THE BENCHMARK GATE (ZOOM-IN) ============ -->
-  <section class="scene" data-scene="2b" data-dur="13500">
-    <div class="stitle rev" data-t="0"><div class="k">Part 2b</div><div class="h">The benchmark gate, step by step</div></div>
+  <!-- ============ PART 3: PROMOTE TO PROD ============ -->
+  <section class="scene" data-scene="3" data-dur="12500">
+    <div class="stitle rev" data-t="0"><div class="k">Part 3</div><div class="h">Promote to prod: test a candidate on prod data, then update</div></div>
+    <svg class="wires" viewBox="0 0 1280 720">
+      <path id="c1" class="wire" pathLength="1" d="M 230 346 L 262 346" data-t="900"/>
+      <path id="c2" class="wire hot" pathLength="1" d="M 452 346 L 484 346" data-t="2400"/>
+      <path id="c3" class="wire" pathLength="1" d="M 674 330 C 720 330, 726 234, 772 234" data-t="4000"/>
+      <path id="c4" class="wire" pathLength="1" d="M 972 234 L 1018 234" data-t="5600"/>
+      <path id="c5" class="wire hot" pathLength="1" d="M 674 362 C 720 362, 726 478, 772 478" data-t="7200"/>
+      <path id="c6" class="wire" pathLength="1" d="M 1129 420 L 1129 292" data-t="8800"/>
+      <text class="wlabel" x="690" y="226" data-t="4100">above 80%</text>
+      <text class="wlabel" x="682" y="520" data-t="7300">80% or less</text>
+      <text class="wlabel" x="1141" y="362" data-t="8900">any time</text>
+      <circle class="pulse" r="5" data-t="2700"><animateMotion dur="1.0s" repeatCount="indefinite" begin="indefinite"><mpath href="#c2"/></animateMotion></circle>
+      <circle class="pulse" r="5" data-t="7500"><animateMotion dur="1.3s" repeatCount="indefinite" begin="indefinite"><mpath href="#c5"/></animateMotion></circle>
+    </svg>
+    <div class="node ext rev" data-t="300" style="left:40px;top:288px;width:190px;height:116px">
+      <div class="ico">{{I_CICD}}</div><div><div class="name">Merge to main</div><div class="desc">Or the staging gate passed, if staging is on</div></div></div>
+    <div class="node db rev" data-t="1000" style="left:262px;top:288px;width:190px;height:116px">
+      <span class="badge">prod data</span>
+      <div class="ico">{{I_GENIE}}</div><div><div class="name">Release candidate</div><div class="desc">Second agent on prod data, owners only</div></div></div>
+    <div class="node hero rev" data-t="2500" style="left:484px;top:288px;width:190px;height:116px">
+      <span class="badge on">gate</span>
+      <div class="ico">{{I_JOBS}}</div><div><div class="name">Benchmark gate</div><div class="desc">Every question, on the candidate</div></div></div>
+    <div class="node db rev" data-t="4100" style="left:772px;top:176px;width:200px;height:116px">
+      <span class="badge on">protected</span>
+      <div class="ico">{{I_DOC}}</div><div><div class="name">Update prod agent</div><div class="desc">Plan, deploy: same agent, link and history</div></div></div>
+    <div class="node hero rev" data-t="5700" style="left:1018px;top:176px;width:222px;height:116px">
+      <div class="ico">{{I_GENIE}}</div><div><div class="name">Prod agent</div><div class="desc">Users ask it; benchmarks re-checked after the update</div></div></div>
+    <div class="node bad rev" data-t="7300" style="left:772px;top:420px;width:200px;height:116px">
+      <div class="ico mail">{{I_ENV}}</div><div><div class="name">Prod untouched</div><div class="desc">Team emailed; candidate kept to debug</div></div></div>
+    <div class="chip rev" data-t="7600" style="left:772px;top:552px">real run: <code>7/20 = 35%</code>, stopped</div>
+    <div class="node ext rev" data-t="8900" style="left:1018px;top:420px;width:222px;height:116px">
+      <div class="ico">{{I_CICD}}</div><div><div class="name">On demand</div><div class="desc">Run the benchmarks in any environment; or add a schedule</div></div></div>
+  </section>
+
+  <!-- ============ PART 4: THE BENCHMARK GATE (ZOOM-IN) ============ -->
+  <section class="scene" data-scene="4" data-dur="13500">
+    <div class="stitle rev" data-t="0"><div class="k">Part 4</div><div class="h">The benchmark gate, step by step</div></div>
     <svg class="wires" viewBox="0 0 1280 720">
       <path id="z1" class="wire hot" pathLength="1" d="M 322 300 L 346 300" data-t="2200"/>
       <path id="z2" class="wire hot" pathLength="1" d="M 628 300 L 652 300" data-t="4600"/>
@@ -383,45 +419,9 @@
     </div>
   </section>
 
-  <!-- ============ PART 3: PROMOTE TO PROD ============ -->
-  <section class="scene" data-scene="3" data-dur="12500">
-    <div class="stitle rev" data-t="0"><div class="k">Part 3</div><div class="h">Promote to prod: test a candidate on prod data, then update</div></div>
-    <svg class="wires" viewBox="0 0 1280 720">
-      <path id="c1" class="wire" pathLength="1" d="M 230 346 L 262 346" data-t="900"/>
-      <path id="c2" class="wire hot" pathLength="1" d="M 452 346 L 484 346" data-t="2400"/>
-      <path id="c3" class="wire" pathLength="1" d="M 674 330 C 720 330, 726 234, 772 234" data-t="4000"/>
-      <path id="c4" class="wire" pathLength="1" d="M 972 234 L 1018 234" data-t="5600"/>
-      <path id="c5" class="wire hot" pathLength="1" d="M 674 362 C 720 362, 726 478, 772 478" data-t="7200"/>
-      <path id="c6" class="wire" pathLength="1" d="M 1129 420 L 1129 292" data-t="8800"/>
-      <text class="wlabel" x="690" y="226" data-t="4100">above 80%</text>
-      <text class="wlabel" x="682" y="520" data-t="7300">80% or less</text>
-      <text class="wlabel" x="1141" y="362" data-t="8900">any time</text>
-      <circle class="pulse" r="5" data-t="2700"><animateMotion dur="1.0s" repeatCount="indefinite" begin="indefinite"><mpath href="#c2"/></animateMotion></circle>
-      <circle class="pulse" r="5" data-t="7500"><animateMotion dur="1.3s" repeatCount="indefinite" begin="indefinite"><mpath href="#c5"/></animateMotion></circle>
-    </svg>
-    <div class="node ext rev" data-t="300" style="left:40px;top:288px;width:190px;height:116px">
-      <div class="ico">{{I_CICD}}</div><div><div class="name">Merge to main</div><div class="desc">Or the staging gate passed, if staging is on</div></div></div>
-    <div class="node db rev" data-t="1000" style="left:262px;top:288px;width:190px;height:116px">
-      <span class="badge">prod data</span>
-      <div class="ico">{{I_GENIE}}</div><div><div class="name">Release candidate</div><div class="desc">Second agent on prod data, owners only</div></div></div>
-    <div class="node hero rev" data-t="2500" style="left:484px;top:288px;width:190px;height:116px">
-      <span class="badge on">gate</span>
-      <div class="ico">{{I_JOBS}}</div><div><div class="name">Benchmark gate</div><div class="desc">Every question, on the candidate</div></div></div>
-    <div class="node db rev" data-t="4100" style="left:772px;top:176px;width:200px;height:116px">
-      <span class="badge on">protected</span>
-      <div class="ico">{{I_DOC}}</div><div><div class="name">Update prod agent</div><div class="desc">Plan, deploy: same agent, link and history</div></div></div>
-    <div class="node hero rev" data-t="5700" style="left:1018px;top:176px;width:222px;height:116px">
-      <div class="ico">{{I_GENIE}}</div><div><div class="name">Prod agent</div><div class="desc">Users ask it; benchmarks re-checked after the update</div></div></div>
-    <div class="node bad rev" data-t="7300" style="left:772px;top:420px;width:200px;height:116px">
-      <div class="ico mail">{{I_ENV}}</div><div><div class="name">Prod untouched</div><div class="desc">Team emailed; candidate kept to debug</div></div></div>
-    <div class="chip rev" data-t="7600" style="left:772px;top:552px">real run: <code>7/20 = 35%</code>, stopped</div>
-    <div class="node ext rev" data-t="8900" style="left:1018px;top:420px;width:222px;height:116px">
-      <div class="ico">{{I_CICD}}</div><div><div class="name">On demand</div><div class="desc">Run the benchmarks in any environment; or add a schedule</div></div></div>
-  </section>
-
-  <!-- ============ PART 4: COMPONENTS (what runs each step) ============ -->
-  <section class="scene" data-scene="4" data-dur="14000">
-    <div class="stitle rev" data-t="0"><div class="k">Part 4</div><div class="h">What it is built with, and what runs each step</div></div>
+  <!-- ============ PART 5: COMPONENTS (what runs each step) ============ -->
+  <section class="scene" data-scene="5" data-dur="14000">
+    <div class="stitle rev" data-t="0"><div class="k">Part 5</div><div class="h">What it is built with, and what runs each step</div></div>
     <div class="zone gh rev" data-t="0" style="left:40px;top:160px;width:1200px;height:168px"><span class="zl">GitHub</span><span class="zn">repository, Actions, environments</span></div>
     <div class="zone dbx rev" data-t="0" style="left:40px;top:404px;width:1200px;height:206px"><span class="zl">Databricks workspace</span><span class="zn">one per environment, or one shared</span></div>
     <svg class="wires" viewBox="0 0 1280 720">
@@ -486,18 +486,18 @@ const CAPS = {
       [4000, 'The gate runs every benchmark on <b>staging data</b>'],
       [5600, '<b>Above 80%</b>: the prod job starts'],
       [7200, 'Otherwise the <b>pipeline stops</b>: reasons printed, team emailed, prod untouched']],
-  3: [[0, 'Inside the gate: the benchmarks come <b>from Git</b>, with the agent'],
-      [2200, 'The gate job starts an <b>eval run</b>: Genie answers every question'],
-      [4600, 'Accuracy is <b>correct answers divided by benchmarks</b>'],
-      [6500, 'A real failing run: <b>16 of 20 is 80%</b>, which is not above 80%'],
-      [8000, 'The report lists <b>each failing question and its reason</b>, in CI and in the email']],
-  4: [[0, 'After the merge, and before any user sees the change, it is tested <b>on prod data</b>'],
+  3: [[0, 'After the merge, and before any user sees the change, it is tested <b>on prod data</b>'],
       [900, 'Deploy it as a <b>release candidate</b>: a second agent on prod data that only owners can open'],
       [2400, 'The <b>benchmark gate</b> runs every question on the candidate'],
       [4000, '<b>Above 80%</b>: update the <b>prod agent in place</b>, so users keep the same agent, link and history'],
       [5600, 'Users ask the prod agent; the same benchmarks are <b>re-checked</b> after the update'],
       [7200, '<b>80% or less</b>: the prod agent is <b>never touched</b>; the team is emailed and the candidate stays for debugging'],
       [8800, 'And <b>on demand</b> at any time, or on a schedule if you add one']],
+  4: [[0, 'Inside the gate: the benchmarks come <b>from Git</b>, with the agent'],
+      [2200, 'The gate job starts an <b>eval run</b>: Genie answers every question'],
+      [4600, 'Accuracy is <b>correct answers divided by benchmarks</b>'],
+      [6500, 'A real failing run: <b>16 of 20 is 80%</b>, which is not above 80%'],
+      [8000, 'The report lists <b>each failing question and its reason</b>, in CI and in the email']],
   5: [[0, 'The components: <b>GitHub</b> runs the pipeline, <b>Databricks</b> runs the agent and the gate'],
       [300, '<b>1</b> A pull request or a merge in the <b>Git repository</b> starts a workflow'],
       [1500, '<b>2</b> <b>GitHub Actions</b> runs the workflow and the unit tests on a runner'],
