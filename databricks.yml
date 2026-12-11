@@ -38,6 +38,9 @@ variables:
   title_suffix:
     description: Added to the agent's title (the candidate target sets it)
     default: ""
+  reviewers_group:
+    description: Group that can open and ask the release candidate (CAN RUN), for example business testers
+    default: ${var.owners_group}
 
 targets:
   dev:
@@ -53,7 +56,7 @@ targets:
     variables:
       catalog: staging
 
-  # Release candidate: a second copy of the agent on prod data, visible only to owners_group. The release
+  # Release candidate: a second copy of the agent on prod data, visible only to reviewers_group and owners_group. The release
   # workflow deploys it and runs the gate on it before the prod agent is touched; it stays deployed between
   # releases (updated in place), so a failing candidate can be inspected.
   candidate:
@@ -63,7 +66,7 @@ targets:
     variables:
       catalog: prod
       title_suffix: " (release candidate)"
-      agent_users_group: ${var.owners_group}
+      agent_users_group: ${var.reviewers_group} # not every user: only reviewers and owners see the candidate
 
   prod:
     mode: production

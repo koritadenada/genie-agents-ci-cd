@@ -109,7 +109,10 @@ rolling back on failure would let users see the failing version in between. Inst
 **release candidate** first:
 
 1. Deploy the change as a second agent, `Sales Analytics (release candidate)`, on the prod catalog. Only `owners_group`
-   can open it, so users never see it. It is its own bundle target (`candidate`) with its own state and gate job.
+   can open it, plus `reviewers_group` if you set one (for example business testers), so other users never see it. It
+   is its own bundle target (`candidate`) with its own state and gate job, and it keeps the same link between
+   releases. The gate report prints that link (`Open the agent: ...`) in the CI log, the job summary and the failure
+   email.
 2. Run the benchmark gate on the candidate.
 3. Only when it passes, plan and deploy the prod target. The prod agent is **updated in place**: same agent ID, link
    and conversation history. The gate runs once more on the prod agent to confirm it.

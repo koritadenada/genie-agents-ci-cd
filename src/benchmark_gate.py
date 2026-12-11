@@ -85,9 +85,15 @@ def evaluate(run, failures, min_accuracy):
             "min_accuracy": min_accuracy, "status": status, "reason": None if passed else why, "failures": failures}
 
 
-def report(name, target, run_id, s):
+def agent_url(host, space_id):
+    """Link that opens the agent in the Genie UI (works for anyone with access to the agent)."""
+    return f"{host.rstrip('/')}/genie/rooms/{space_id}"
+
+
+def report(name, target, run_id, s, url=""):
     lines = ["", "=" * 72, f"GENIE BENCHMARK GATE  {'PASSED' if s['passed'] else 'FAILED'}",
              f"Agent: {name}   Target: {target}   Run: {run_id}",
+             *([f"Open the agent: {url}"] if url else []),
              f"Accuracy: {s['accuracy']:.1f}% ({s['correct']}/{s['total']} correct)   Required: above {s['min_accuracy']:g}%",
              "=" * 72]
     for i, f in enumerate(s["failures"], 1):
@@ -136,16 +142,20 @@ def main():
 
     from databricks.sdk import WorkspaceClient  # imported here so the unit tests do not need the SDK
 
-    api = WorkspaceClient().api_client
+    w = WorkspaceClient()
+    api = w.api_client
+    url = agent_url(w.config.host, a.space_id)
     name = api.do("GET", f"/api/2.0/genie/spaces/{a.space_id}").get("title", a.space_id)
     print(f"Agent: {name} ({a.target or 'no target'})", flush=True)
     run_id, run, failures = run_benchmarks(api, a.space_id, a.timeout_minutes)
     s = evaluate(run, failures, a.min_accuracy)
-    print(report(name, a.target, run_id, s))
-    print("GATE_RESULT_JSON " + json.dumps({**s, "eval_run_id": run_id, "space_id": a.space_id, "target": a.target}), flush=True)
+    print(report(name, a.target, run_id, s, url))
+    print("GATE_RESULT_JSON " + json.dumps({**s, "eval_run_id": run_id, "space_id": a.space_id, "target": a.target,
+                                            "agent_name": name, "agent_url": url}), flush=True)
     if not s["passed"]:
         top = "; ".join(f"'{f['question']}': {', '.join(f['reasons'])}" for f in failures[:10])
-        raise RuntimeError(f"Genie benchmark gate failed for '{name}' in {a.target}: {s['reason']}. Failing questions: {top}")
+        raise RuntimeError(f"Genie benchmark gate failed for '{name}' in {a.target}: {s['reason']}. "
+                           f"Open the agent: {url}. Failing questions: {top}")
 
 
 if __name__ == "__main__":
