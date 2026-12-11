@@ -224,7 +224,7 @@
     <div class="pills">
       <div class="pill" data-p="0"><b>&#8635;</b>Overview</div>
       <div class="pill" data-p="1"><b>1</b>Pull request</div>
-      <div class="pill" data-p="2"><b>2</b>Release to staging</div>
+      <div class="pill" data-p="2"><b>2</b>Staging (optional)</div>
       <div class="pill" data-p="3"><b>2b</b>Benchmark gate</div>
       <div class="pill" data-p="4"><b>3</b>Promote to prod</div>
       <div class="pill" data-p="5"><b>4</b>Components</div>
@@ -233,12 +233,13 @@
 
   <!-- ============ OVERVIEW ============ -->
   <section class="scene" data-scene="0" data-dur="9000">
-    <div class="stitle rev" data-t="0"><div class="k">The pipeline</div><div class="h">Every change: dev, then staging, then prod</div></div>
+    <div class="stitle rev" data-t="0"><div class="k">The pipeline</div><div class="h">Every change: dev, then a candidate on prod data, then prod</div></div>
     <svg class="wires" viewBox="0 0 1280 720">
       <path id="o1" class="wire hot" pathLength="1" d="M 400 345 L 460 345" data-t="1100"/>
       <path id="o2" class="wire hot" pathLength="1" d="M 820 345 L 880 345" data-t="2000"/>
       <text class="wlabel" x="430" y="333" text-anchor="middle" data-t="1100">merge</text>
-      <text class="wlabel" x="850" y="333" text-anchor="middle" data-t="2000">pass</text>
+      <text class="wlabel" x="640" y="530" text-anchor="middle" data-t="2400">Staging off: a merge goes straight to the release candidate</text>
+      <text class="wlabel" x="850" y="333" text-anchor="middle" data-t="2000">then</text>
       <circle class="pulse" r="5" data-t="1400"><animateMotion dur="1.0s" repeatCount="indefinite" begin="indefinite"><mpath href="#o1"/></animateMotion></circle>
       <circle class="pulse" r="5" data-t="2300"><animateMotion dur="1.0s" repeatCount="indefinite" begin="indefinite"><mpath href="#o2"/></animateMotion></circle>
     </svg>
@@ -251,7 +252,7 @@
         <div><span>Benchmark gate</span><b class="always">required check</b></div></div>
     </div>
     <div class="blk rev" data-t="1200" data-go="2" style="left:460px">
-      <div class="num">2</div><div class="bt">Release to staging</div><div class="bd">On merge: deploy exactly the plan, then gate</div>
+      <div class="num">2</div><div class="bt">Staging <span style="font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 8px;vertical-align:3px">optional, off by default</span></div><div class="bd">For data changes, or when policy needs it</div>
       <div class="icons">{{I_DOC}}{{I_GENIE}}{{I_JOBS}}</div>
       <div class="run"><div class="lbl">What runs</div>
         <div><span>Plan, then deploy the plan</span><b>staging</b></div>
@@ -300,7 +301,7 @@
 
   <!-- ============ PART 2: RELEASE TO STAGING ============ -->
   <section class="scene" data-scene="2" data-dur="11500">
-    <div class="stitle rev" data-t="0"><div class="k">Part 2</div><div class="h">Release to staging: deploy the plan, then gate</div></div>
+    <div class="stitle rev" data-t="0"><div class="k">Part 2, optional</div><div class="h">Staging: deploy the plan, then gate</div></div>
     <svg class="wires" viewBox="0 0 1280 720">
       <path id="b1" class="wire" pathLength="1" d="M 230 346 L 262 346" data-t="900"/>
       <path id="b2" class="wire" pathLength="1" d="M 452 346 L 484 346" data-t="2400"/>
@@ -398,8 +399,8 @@
       <circle class="pulse" r="5" data-t="2700"><animateMotion dur="1.0s" repeatCount="indefinite" begin="indefinite"><mpath href="#c2"/></animateMotion></circle>
       <circle class="pulse" r="5" data-t="7500"><animateMotion dur="1.3s" repeatCount="indefinite" begin="indefinite"><mpath href="#c5"/></animateMotion></circle>
     </svg>
-    <div class="node ok rev" data-t="300" style="left:40px;top:288px;width:190px;height:116px">
-      <div class="ico">{{I_CHECK}}</div><div><div class="name">Staging gate passed</div><div class="desc">The only way into prod</div></div></div>
+    <div class="node ext rev" data-t="300" style="left:40px;top:288px;width:190px;height:116px">
+      <div class="ico">{{I_CICD}}</div><div><div class="name">Merge to main</div><div class="desc">Or the staging gate passed, if staging is on</div></div></div>
     <div class="node db rev" data-t="1000" style="left:262px;top:288px;width:190px;height:116px">
       <span class="badge">prod data</span>
       <div class="ico">{{I_GENIE}}</div><div><div class="name">Release candidate</div><div class="desc">Second agent on prod data, owners only</div></div></div>
@@ -472,14 +473,14 @@
 
 <script>
 const CAPS = {
-  0: [[0, 'Every change goes <b>dev, then staging, then prod</b>, and reaches prod only when the benchmarks pass']],
+  0: [[0, 'Every change goes <b>dev, then a release candidate on prod data, then prod</b>; staging is optional']],
   1: [[0, 'A pull request changes the agent: instructions, example SQL or <b>benchmarks</b>'],
       [900, 'Unit tests run first'],
       [2000, 'The bundle deploys <b>the agent and its 20 benchmarks</b> to dev'],
       [3600, 'The <b>benchmark gate</b> runs every question on dev data'],
       [5200, '<b>Above 80%</b>: the required check passes and the pull request can merge'],
       [6800, 'Otherwise the reasons are printed, <b>the team is emailed</b>, and the merge is blocked']],
-  2: [[0, 'Merging to main starts the <b>release</b>'],
+  2: [[0, '<b>Optional</b>, off by default: with staging on, merging to main deploys to staging first'],
       [900, 'First a <b>plan</b>: what the deployment will change, kept for review'],
       [2400, 'Then the deployment applies <b>exactly that plan</b> to staging'],
       [4000, 'The gate runs every benchmark on <b>staging data</b>'],
@@ -490,7 +491,7 @@ const CAPS = {
       [4600, 'Accuracy is <b>correct answers divided by benchmarks</b>'],
       [6500, 'A real failing run: <b>16 of 20 is 80%</b>, which is not above 80%'],
       [8000, 'The report lists <b>each failing question and its reason</b>, in CI and in the email']],
-  4: [[0, 'Staging passed: before any user sees the change, it is tested <b>on prod data</b>'],
+  4: [[0, 'After the merge, and before any user sees the change, it is tested <b>on prod data</b>'],
       [900, 'Deploy it as a <b>release candidate</b>: a second agent on prod data that only owners can open'],
       [2400, 'The <b>benchmark gate</b> runs every question on the candidate'],
       [4000, '<b>Above 80%</b>: update the <b>prod agent in place</b>, so users keep the same agent, link and history'],

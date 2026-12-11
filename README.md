@@ -1,6 +1,6 @@
 # Genie Agents CI/CD
 
-Deploy a Genie Agent from Git through **dev, staging and prod**, with its **benchmarks deployed alongside it** and a
+Deploy a Genie Agent from Git through **dev, a release candidate on prod data, and prod** (staging optional), with its **benchmarks deployed alongside it** and a
 **benchmark gate** in the pipeline. The agent reaches prod only after a merge to `main`, and only if benchmark accuracy is
 **above 80%**. If it is not, the pipeline prints each failing question with its reason, emails the team, and stops.
 
@@ -28,7 +28,7 @@ The same diagram, interactive: **[koritadenada.github.io/genie-agents-ci-cd](htt
 | `docs/` | The animated pipeline diagram (`cicd-pipeline.html`, built from `cicd-pipeline_template.html`) and its GIF, published with GitHub Pages. |
 | `tests/` | Unit tests for the gate decision and the pull normalization (`pytest`). |
 | `.github/workflows/genie-pr.yml` | Pull request: unit tests, deploy to dev, run the benchmarks. |
-| `.github/workflows/genie-release.yml` | Merge to `main`: plan and deploy to staging and run the gate; then deploy a release candidate on prod data and run the gate on it; only then plan and update the prod agent. |
+| `.github/workflows/genie-release.yml` | Merge to `main`: deploy a release candidate on prod data and run the gate on it; only then plan and update the prod agent. Optionally staging and its gate first (`GENIE_STAGING_ENABLED`). |
 | `.github/workflows/genie-benchmarks.yml` | On demand: run the benchmarks in dev, staging, candidate or prod without deploying. |
 | `Makefile`, `local.mk.example` | Optional shortcuts for local development (`make help`). CI calls the same commands directly. |
 | `requirements.txt`, `requirements-dev.txt` | Python packages for the scripts (`databricks-sdk`, `PyYAML`) and for the tests (`pytest`). |
@@ -100,7 +100,21 @@ Accuracy: 80.0% (16/20 correct)   Required: above 80%
 Benchmark gate failed on dev: the team was emailed and the pipeline stops here.
 ```
 
-The release workflow's `prod` job `needs: staging`, so a failed staging gate means prod is never deployed.
+### Staging is optional
+
+A Genie Agent only reads data, so testing the release candidate on prod data is safe, and it tests what users will
+get: prod data, the prod workspace, warehouse and service principal. That makes a staging gate on the same definition
+mostly a repeat. Staging is therefore **off by default**: a merge goes straight to the release candidate.
+
+Turn it on with the repository variable `GENIE_STAGING_ENABLED` = `true` when:
+
+- the bundle also deploys data objects the agent depends on (tables, views, metric views), which should be tested
+  before they reach the prod catalog;
+- your policy requires a test environment before anything runs against prod data; or
+- staging holds data that prod does not have yet, for example a new source.
+
+With staging on, the release deploys to staging and runs the gate there first, and the `prod` job starts only when that
+gate passed.
 
 ### Test on prod data before the prod agent changes
 
@@ -157,7 +171,7 @@ else. The plans are kept as workflow artifacts, with the alert address removed.
 
 1. **Copy the repository.** Use it as a template or copy the files into your repository. The workflows stay switched off
    until step 6.
-2. **Catalogs and warehouse.** Create the catalogs `dev`, `staging` and `prod`, or change the names in `databricks.yml`,
+2. **Catalogs and warehouse.** Create the catalogs `dev` and `prod` (and `staging` if you turn staging on), or change the names in `databricks.yml`,
    and a serverless SQL warehouse in each workspace. Separate workspaces per environment are best; one workspace works too.
 3. **Service principals.** Create one service principal per environment and add it to its workspace. Grant it
    `USE CATALOG` on its catalog, `USE SCHEMA` and `SELECT` on the schema, and `CAN USE` on the warehouse. Pull requests
@@ -170,7 +184,7 @@ else. The plans are kept as workflow artifacts, with the alert address removed.
    `https://token.actions.githubusercontent.com` and one subject per environment. For repositories created after
    July 15, 2026, GitHub includes numeric IDs in the subject: `repo:<owner>@<owner id>/<repo>@<repo id>:environment:dev`
    (find the IDs with `gh api repos/<owner>/<repo>`); older repositories use `repo:<owner>/<repo>:environment:dev`.
-5. **GitHub environments.** Create the environments `dev`, `staging` and `prod` with these variables:
+5. **GitHub environments.** Create the environments `dev` and `prod` (and `staging` if you turn it on) with these variables:
 
    | Variable | Value |
    | --- | --- |
@@ -182,7 +196,9 @@ else. The plans are kept as workflow artifacts, with the alert address removed.
    Limit **Deployment branches** of `staging` and `prod` to `main`, so only merged code can authenticate as those
    service principals. Add required reviewers on `prod` for a manual approval before promotion.
 6. **Repository settings.** Add the secret `GENIE_ALERT_EMAIL` (who gets the failure email; kept out of the code) and the
-   variable `GENIE_CICD_ENABLED` = `true` to switch the workflows on. Set `SEED_EXAMPLE_DATA` = `true` only to try the
+   variable `GENIE_CICD_ENABLED` = `true` to switch the workflows on. Add `GENIE_STAGING_ENABLED` = `true` only if you
+   want the optional staging gate (see above); without it you can skip the `staging` catalog, environment and service
+   principal. Set `SEED_EXAMPLE_DATA` = `true` only to try the
    example on its sample tables.
 7. **Branch protection.** On `main`, require the status check **Genie benchmarks (dev)**, so pull requests cannot merge
    while the gate fails. That job always runs and fails until step 6 is done.

@@ -1,6 +1,8 @@
-# Merge to main: deploy to staging and run the benchmarks. If they pass, the prod job first deploys a release
-# candidate (a second agent on prod data, visible only to owners) and runs the benchmarks on it; only when they
-# pass again does it update the prod agent in place. A failing gate prints the failing questions and reasons,
+# Merge to main: the prod job deploys a release candidate (a second agent on prod data, visible only to owners
+# and reviewers) and runs the benchmarks on it; only when they pass does it update the prod agent in place.
+# Optional staging: set the repository variable GENIE_STAGING_ENABLED to true to deploy to staging and run the
+# benchmarks there first (for agents that ship data changes, or when policy requires a test environment); the
+# prod job then starts only when the staging gate passed. A failing gate prints the failing questions and reasons,
 # Databricks emails the team (GENIE_ALERT_EMAIL) and the pipeline stops: the prod agent is never touched.
 # Each deployment applies exactly the plan it shows (bundle plan, then deploy --plan); the plans are kept
 # as workflow artifacts. Nothing runs until the repository variable GENIE_CICD_ENABLED is set to true.
@@ -21,8 +23,8 @@ concurrency:
 
 jobs:
   staging:
-    name: Deploy to staging and run benchmarks
-    if: vars.GENIE_CICD_ENABLED == 'true'
+    name: Deploy to staging and run benchmarks (optional)
+    if: vars.GENIE_CICD_ENABLED == 'true' && vars.GENIE_STAGING_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: staging
     env:
@@ -73,7 +75,12 @@ jobs:
 
   prod:
     name: Test a release candidate on prod data, then promote to prod
-    needs: staging # runs only when the staging benchmark gate passed
+    needs: staging
+    # Staging on: runs only when the staging gate passed. Staging off (the default): the skipped staging job lets it run.
+    if: >-
+      ${{ !cancelled() && vars.GENIE_CICD_ENABLED == 'true' &&
+          (needs.staging.result == 'success' ||
+           (needs.staging.result == 'skipped' && vars.GENIE_STAGING_ENABLED != 'true')) }}
     runs-on: ubuntu-latest
     # Limit this environment to the main branch (Settings > Environments > prod), so a pull request can never
     # authenticate as the prod service principal. Add required reviewers for a manual approval before prod.
